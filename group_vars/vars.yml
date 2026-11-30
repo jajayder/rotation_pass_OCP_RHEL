@@ -85,8 +85,14 @@ rotation_debug: false
 # OCP
 ocp_validate_certs: false
 
-# Prefixo dos usuarios elegiveis
-aplic_user_prefix: "aplic-user-"
+# Prefixos dos usuarios elegiveis (lista; comparacao no inicio do nome, sem
+# diferenciar maiusculas/minusculas). Para incluir outro prefixo, adicione um item.
+aplic_user_prefixes:
+  - "aplic-user-"
+  - "app-"
+
+# Regex montada a partir da lista acima (nao editar). Aceita tambem string unica.
+aplic_user_prefix_regex: "^({{ [aplic_user_prefixes] | flatten | map('lower') | map('regex_escape') | join('|') }})"
 
 # ---------------------------------------------------------------------------
 # E-mail

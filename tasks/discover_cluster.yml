@@ -52,7 +52,7 @@
     - secret_item.data is defined
     - secret_item.data.username is defined
     - secret_item.data.password is defined
-    - (secret_item.data.username | b64decode | trim | lower).startswith(aplic_user_prefix | lower)
+    - (secret_item.data.username | b64decode | trim | lower) is match(aplic_user_prefix_regex)
   no_log: true
 
 - name: Registrar status do cluster consultado

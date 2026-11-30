@@ -1,6 +1,6 @@
 # aplic-user-password-rotation (AAP 2.7 / RHEL / openldap)
 
-Automação de rotação das senhas dos `aplic-user-*` usados em Secrets dos clusters OpenShift.
+Automação de rotação das senhas dos `aplic-user-*` e `app-*` usados em Secrets dos clusters OpenShift.
 
 ## Fluxo
 
@@ -10,7 +10,8 @@ Automação de rotação das senhas dos `aplic-user-*` usados em Secrets dos clu
 2. **Tokens dos clusters**: lê a credencial do AAP com os tokens e associa cada token ao
    cluster pelo `label` definido em `vars/clusters.yml`. Cluster sem token entra no relatório.
 3. **Descoberta**: lista todos os Secrets `Opaque` de todos os namespaces que tenham as chaves
-   `username` e `password` com usuário começando por `aplic-user-`. O mesmo usuário pode
+   `username` e `password` com usuário começando por um dos prefixos de
+   `aplic_user_prefixes` (`group_vars/vars.yml`; padrão `aplic-user-` e `app-`). O mesmo usuário pode
    aparecer em vários Secrets/clusters e é processado uma única vez.
 4. **Consulta no AD** (bind de leitura com `ad_user`/`ad_pass`): data de expiração da senha e
    se a opção *"O usuário não pode alterar a senha"* está ativa.
