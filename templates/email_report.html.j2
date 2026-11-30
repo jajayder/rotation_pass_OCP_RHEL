@@ -44,9 +44,9 @@ table.report td { padding: 7px; border: 1px solid #ccc; vertical-align: top; }
 <p><strong>Data da execução:</strong> {{ run_timestamp }}</p>
 <p class="muted">Regra: até {{ password_rotation_max_days }} dias para expirar → troca automática; expirada → troca manual; mais de {{ password_rotation_max_days }} dias → sem alteração.</p>
 
-<h3>Clusters mapeados</h3>
+<h3>Clusters monitorados</h3>
 <table class="report">
-<thead><tr><th>Cluster</th><th>Ambiente</th><th>Status</th><th>Secrets aplic-user encontrados</th></tr></thead>
+<thead><tr><th>Cluster</th><th>Ambiente</th><th>Status</th><th>Secrets com usuários encontrados</th></tr></thead>
 <tbody>
 {% for c in cluster_status | sort(attribute='name') %}
 <tr class="{{ 'updated' if c.status == 'OK' else 'failed' }}">
